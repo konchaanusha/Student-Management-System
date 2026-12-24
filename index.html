@@ -1,0 +1,116 @@
+
+    
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Management System</title>
+
+    <link rel="stylesheet" href="./style.css">
+    <script src="./script.js" defer></script>
+</head>
+
+<body>
+
+  <div class="container">
+
+        <h1>Student Management System</h1>
+
+        <!-- Dashboard -->
+        <div class="dashboard">
+
+            <div class="dashboard-card" onclick="showStudentsPage()">
+                <h3>Total Students</h3>
+                <p id="totalStudents">0</p>
+            </div>
+
+            <div class="dashboard-card" onclick="showCoursesPage()">
+                <h3>Total Courses</h3>
+                <p id="totalCourses">0</p>
+            </div>
+
+            <div class="dashboard-card" onclick="showCoursesPage()">
+                <h3>Course-wise Students</h3>
+                <p id="courseWiseCount">0</p>
+            </div>
+
+        </div>
+
+        <!-- Add Student Form -->
+        <div class="form-box">
+
+            <h2>Add New Student</h2>
+
+            <form id="studentForm">
+
+                <label for="studentName">Student Name</label>
+                <input type="text" id="studentName"
+                    placeholder="Enter student name" required>
+
+                <label for="rollNumber">Roll Number</label>
+                <input type="text" id="rollNumber"
+                    placeholder="Enter roll number" required>
+
+                <label for="course">Course</label>
+                <input type="text" id="course"
+                    placeholder="Enter course name" required>
+
+                <button type="submit">Add Student</button>
+
+            </form>
+
+        </div>
+        
+<div class="details-box">
+    <h2>Student Details</h2>
+
+    <input
+        type="text"
+        id="searchStudent"
+        placeholder="Search student..."
+    >
+
+    <select id="courseFilter">
+        <option value="">All Courses</option>
+    </select>
+
+    <div class="attendance-summary">
+        <h2>Attendance Summary</h2>
+
+        <p>Present: <span id="totalPresent">0</span></p>
+        <p>Absent: <span id="totalAbsent">0</span></p>
+        <p>Attendance: <span id="attendancePercentage">0%</span></p>
+
+        <progress id="attendanceProgress" value="0" max="100"></progress>
+    </div>
+
+    <p>Total Students: <span id="totalStudentsDetails">0</span></p>
+
+    <ul id="studentList"></ul>
+</div>
+
+    
+
+    </div>
+
+    <div id="studentsPage" style="display:none;">
+        <h2>All Students</h2>
+        <p>Total Students: <span id="studentsPageCount">0</span></p>
+        <input type="text" id="studentsPageSearch" placeholder="Search students...">
+        <ul id="studentsPageList"></ul>
+        <button onclick="goBack()">Back</button>
+    </div>
+
+    <div id="coursesPage" style="display:none;">
+        <h2>All Courses</h2>
+        <ul id="allCoursesList"></ul>
+        <button onclick="goBack()">Back</button>
+    </div>
+
+    <script src="./script.js" defer></script>
+
+</body>
+</html>
